@@ -1,0 +1,3 @@
+[submodule "contract"]
+	path = contract
+	url = git@github.com:NC3-LU/auth-adapter-contract.git

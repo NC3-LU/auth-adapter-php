@@ -1,6 +1,6 @@
 {
     "name": "nc3/auth-adapter",
-    "description": "Auth adapter (PHP): provider-neutral OIDC login for NC3 products.",
+    "description": "Auth adapter (PHP): provider-neutral OIDC login for NC3 products. Products depend only on the canonical contract.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -8,5 +8,34 @@
             "name": "Serhat Tan",
             "email": "94serhattan@gmail.com"
         }
-    ]
+    ],
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nc3\\AuthAdapter\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nc3\\AuthAdapter\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "verify": [
+            "@analyse",
+            "@test"
+        ],
+        "post-install-cmd": "git config core.hooksPath .githooks"
+    },
+    "config": {
+        "sort-packages": true
+    }
 }
