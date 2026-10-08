@@ -1,0 +1,12 @@
+{
+    "name": "nc3/auth-adapter",
+    "description": "Auth adapter (PHP): provider-neutral OIDC login for NC3 products.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Serhat Tan",
+            "email": "94serhattan@gmail.com"
+        }
+    ]
+}
