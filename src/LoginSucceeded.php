@@ -10,7 +10,6 @@ final class LoginSucceeded
         public readonly Principal $principal,
         public readonly string $sessionId,
         public readonly string $returnTo,
-        public readonly string $sessionCookie,
     ) {
     }
 }

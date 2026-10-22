@@ -10,7 +10,7 @@ interface AuthAdapterInterface
 
     public function completeLogin(array $callbackParams): LoginSucceeded|AuthFailed;
 
-    public function beginLogout(?string $sessionId = null): LogoutRedirect;
+    public function beginLogout(?string $sessionId = null): string;
 
     public function backChannelLogout(string $logoutToken): void;
 
