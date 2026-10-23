@@ -66,7 +66,7 @@ final class AuthAdapter implements AuthAdapterInterface
             return new AuthFailed(AuthFailureReason::Nonce);
         }
         $transaction = $this->transactions->take($state);
-        if ($transaction === null) {
+        if ($transaction === null || $transaction->expiresAt <= time()) {
             return new AuthFailed(AuthFailureReason::Nonce);
         }
         if ($code === '') {

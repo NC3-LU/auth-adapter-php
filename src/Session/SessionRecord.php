@@ -6,17 +6,17 @@ namespace Nc3\AuthAdapter\Session;
 
 use Nc3\AuthAdapter\Principal;
 
-final class SessionRecord
+final readonly class SessionRecord
 {
     public function __construct(
-        public readonly string $sessionId,
-        public readonly Principal $principal,
-        public readonly string $sub,
-        public readonly ?string $sid,
-        public readonly string $idToken,
-        public readonly string $accessToken,
-        public readonly ?string $refreshToken,
-        public readonly int $expiresAt,
+        public string $sessionId,
+        public Principal $principal,
+        public string $sub,
+        public ?string $sid,
+        public string $idToken,
+        public string $accessToken,
+        public ?string $refreshToken,
+        public int $expiresAt,
     ) {
     }
 }
