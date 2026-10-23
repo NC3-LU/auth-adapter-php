@@ -6,16 +6,17 @@ namespace Nc3\AuthAdapter;
 
 use InvalidArgumentException;
 
-final class AdapterConfig
+final readonly class AdapterConfig
 {
     public function __construct(
-        public readonly string $issuer,
-        public readonly string $clientId,
-        public readonly string $clientSecret,
-        public readonly string $redirectUri,
-        public readonly int $sessionTtlSeconds = 1200,
-        public readonly string $tenantClaim = 'https://nc3.lu/tenant',
-        public readonly string $rolesClaim = 'https://nc3.lu/roles',
+        public string $issuer,
+        public string $clientId,
+        #[\SensitiveParameter]
+        public string $clientSecret,
+        public string $redirectUri,
+        public int $sessionTtlSeconds = 1200,
+        public string $tenantClaim = 'https://nc3.lu/tenant',
+        public string $rolesClaim = 'https://nc3.lu/roles',
     ) {
     }
 
@@ -32,6 +33,9 @@ final class AdapterConfig
         }
         if ($missing !== []) {
             throw new InvalidArgumentException('Missing required configuration: ' . implode(', ', $missing));
+        }
+        if (!str_starts_with($values['OIDC_ISSUER'], 'https://')) {
+            throw new InvalidArgumentException('OIDC_ISSUER must use https');
         }
 
         $ttl = trim($env['SESSION_TTL_SECONDS'] ?? '');

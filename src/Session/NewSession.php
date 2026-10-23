@@ -6,15 +6,15 @@ namespace Nc3\AuthAdapter\Session;
 
 use Nc3\AuthAdapter\Principal;
 
-final class NewSession
+final readonly class NewSession
 {
     public function __construct(
-        public readonly Principal $principal,
-        public readonly string $sub,
-        public readonly ?string $sid,
-        public readonly string $idToken,
-        public readonly string $accessToken,
-        public readonly ?string $refreshToken,
+        public Principal $principal,
+        public string $sub,
+        public ?string $sid,
+        public string $idToken,
+        public string $accessToken,
+        public ?string $refreshToken,
     ) {
     }
 }

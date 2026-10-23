@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Nc3\AuthAdapter;
 
-final class Principal
+final readonly class Principal
 {
     public function __construct(
-        public readonly string $userId,
-        public readonly string $email,
-        public readonly bool $emailVerified,
-        public readonly string $username,
-        public readonly string $tenant,
-        public readonly array $roles,
+        public string $userId,
+        public string $email,
+        public bool $emailVerified,
+        public string $username,
+        public string $tenant,
+        public array $roles,
     ) {
     }
 }

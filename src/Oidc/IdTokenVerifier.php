@@ -13,11 +13,11 @@ use Psr\Http\Client\ClientExceptionInterface;
 use RuntimeException;
 use Throwable;
 
-final class IdTokenVerifier
+final readonly class IdTokenVerifier
 {
     public function __construct(
-        private readonly Discovery $discovery,
-        private readonly AdapterConfig $config,
+        private Discovery $discovery,
+        private AdapterConfig $config,
     ) {
     }
 
@@ -33,7 +33,7 @@ final class IdTokenVerifier
         } catch (Throwable) {
             return AuthFailureReason::Signature;
         }
-        if (!is_array($claims)) {
+        if (!is_array($claims) || !is_int($claims['exp'] ?? null) || !is_string($claims['sub'] ?? null) || $claims['sub'] === '') {
             return AuthFailureReason::Signature;
         }
 

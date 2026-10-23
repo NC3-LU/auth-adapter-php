@@ -4,7 +4,7 @@ Auth adapter (PHP): provider-neutral OIDC login for NC3 products. It implements 
 [auth-adapter-contract](https://github.com/NC3-LU/auth-adapter-contract) so a product
 depends only on the six contract methods, never on an identity provider SDK.
 
-Requires PHP 8.1 or later.
+Requires PHP 8.5 or later.
 
 ```sh
 composer require nc3/auth-adapter
