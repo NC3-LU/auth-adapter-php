@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Nc3\AuthAdapter;
 
-use LogicException;
 use Nc3\AuthAdapter\Oidc\Discovery;
 use Nc3\AuthAdapter\Oidc\IdTokenVerifier;
 use Nc3\AuthAdapter\Oidc\Pkce;
@@ -113,22 +112,56 @@ final class AuthAdapter implements AuthAdapterInterface
 
     public function beginLogout(?string $sessionId = null): string
     {
-        throw new LogicException('Not implemented yet');
+        $parameters = [];
+        if ($sessionId !== null && $sessionId !== '') {
+            $session = $this->sessions->get($sessionId);
+            if ($session !== null) {
+                $parameters['id_token_hint'] = $session->idToken;
+            }
+            $this->sessions->delete($sessionId);
+        }
+        if ($this->config->postLogoutRedirectUri !== null) {
+            $parameters['post_logout_redirect_uri'] = $this->config->postLogoutRedirectUri;
+        }
+
+        $url = $this->discovery->endSessionEndpoint();
+
+        return $parameters === [] ? $url : $url . '?' . http_build_query($parameters, '', '&', PHP_QUERY_RFC3986);
     }
 
     public function backChannelLogout(string $logoutToken): void
     {
-        throw new LogicException('Not implemented yet');
+        $claims = $this->verifier->verifyLogoutToken($logoutToken);
+        $sub = $claims['sub'] ?? null;
+        if (!is_string($sub) || $sub === '') {
+            return;
+        }
+        $sid = $claims['sid'] ?? null;
+        $this->sessions->deleteBySubject($sub, is_string($sid) && $sid !== '' ? $sid : null);
     }
 
     public function getPrincipal(?string $sessionId = null): ?Principal
     {
-        throw new LogicException('Not implemented yet');
+        if ($sessionId === null || $sessionId === '') {
+            return null;
+        }
+        $session = $this->sessions->get($sessionId);
+        if ($session === null) {
+            return null;
+        }
+        if ($session->expiresAt <= time()) {
+            $this->sessions->delete($sessionId);
+
+            return null;
+        }
+        $this->sessions->touch($sessionId, $this->config->sessionTtlSeconds);
+
+        return $session->principal;
     }
 
     public function hasRole(Principal $principal, string $role): bool
     {
-        throw new LogicException('Not implemented yet');
+        return in_array($role, $principal->roles, true);
     }
 
     private static function sanitizeReturnTo(?string $returnTo): string

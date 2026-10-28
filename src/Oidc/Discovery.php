@@ -28,6 +28,11 @@ final class Discovery
         return $this->field('authorization_endpoint');
     }
 
+    public function endSessionEndpoint(): string
+    {
+        return $this->field('end_session_endpoint');
+    }
+
     public function exchangeCode(string $code, string $codeVerifier): array
     {
         $body = http_build_query([
