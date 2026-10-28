@@ -17,6 +17,7 @@ final readonly class AdapterConfig
         public int $sessionTtlSeconds = 1200,
         public string $tenantClaim = 'https://nc3.lu/tenant',
         public string $rolesClaim = 'https://nc3.lu/roles',
+        public ?string $postLogoutRedirectUri = null,
     ) {
     }
 
@@ -43,12 +44,15 @@ final readonly class AdapterConfig
             throw new InvalidArgumentException('SESSION_TTL_SECONDS must be a positive whole number of seconds');
         }
 
+        $postLogoutRedirectUri = trim($env['OIDC_POST_LOGOUT_REDIRECT_URI'] ?? '');
+
         return new self(
             issuer: $values['OIDC_ISSUER'],
             clientId: $values['OIDC_CLIENT_ID'],
             clientSecret: $values['OIDC_CLIENT_SECRET'],
             redirectUri: $values['OIDC_REDIRECT_URI'],
             sessionTtlSeconds: $ttl === '' ? 1200 : (int) $ttl,
+            postLogoutRedirectUri: $postLogoutRedirectUri === '' ? null : $postLogoutRedirectUri,
         );
     }
 }
