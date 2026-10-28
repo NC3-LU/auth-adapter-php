@@ -13,6 +13,7 @@ use RuntimeException;
 
 final class Discovery
 {
+    /** @var array<mixed>|null */
     private ?array $document = null;
 
     public function __construct(
@@ -33,6 +34,9 @@ final class Discovery
         return $this->field('end_session_endpoint');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function exchangeCode(string $code, string $codeVerifier): array
     {
         $body = http_build_query([
@@ -50,6 +54,9 @@ final class Discovery
         return $this->sendJson($request, 'Token exchange');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function jwks(): array
     {
         return $this->sendJson($this->requestFactory->createRequest('GET', $this->field('jwks_uri')), 'JWKS');
@@ -66,6 +73,9 @@ final class Discovery
         return $value;
     }
 
+    /**
+     * @return array<mixed>
+     */
     private function fetch(): array
     {
         $url = rtrim($this->config->issuer, '/') . '/.well-known/openid-configuration';
@@ -79,6 +89,9 @@ final class Discovery
         return $document;
     }
 
+    /**
+     * @return array<mixed>
+     */
     private function sendJson(RequestInterface $request, string $what): array
     {
         $response = $this->httpClient->sendRequest($request->withHeader('Accept', 'application/json'));

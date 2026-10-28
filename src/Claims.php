@@ -6,6 +6,9 @@ namespace Nc3\AuthAdapter;
 
 final class Claims
 {
+    /**
+     * @param array<mixed> $raw
+     */
     public static function normalize(array $raw, AdapterConfig $config): Principal|AuthFailureReason
     {
         $tenant = trim(self::string($raw[$config->tenantClaim] ?? null));

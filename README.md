@@ -12,11 +12,15 @@ composer require nc3/auth-adapter
 
 ## Development
 
+Requires PHP 8.5 on `PATH`. With [mise](https://mise.jdx.dev) installed, `mise.toml` in the repo selects it.
+
 ```sh
 git submodule update --init
 composer install
+git config core.hooksPath .githooks
 composer verify
 ```
 
-`composer install` points git hooks at `.githooks`, which run `composer verify` before
-each commit and check the commit subject follows Conventional Commits.
+The third line activates the git hooks once per clone. `composer install` does the same
+automatically. The hooks run `composer verify` before each commit and check that the
+commit subject follows Conventional Commits.

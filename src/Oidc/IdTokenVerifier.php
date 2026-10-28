@@ -9,7 +9,6 @@ use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
 use Nc3\AuthAdapter\AdapterConfig;
 use Nc3\AuthAdapter\AuthFailureReason;
-use Psr\Http\Client\ClientExceptionInterface;
 use RuntimeException;
 use Throwable;
 
@@ -23,6 +22,9 @@ final readonly class IdTokenVerifier
     ) {
     }
 
+    /**
+     * @return array<mixed>|AuthFailureReason
+     */
     public function verify(string $idToken, string $expectedNonce): array|AuthFailureReason
     {
         $claims = $this->decode($idToken);
@@ -39,6 +41,9 @@ final readonly class IdTokenVerifier
         return $claims;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function verifyLogoutToken(string $logoutToken): array
     {
         $claims = $this->decode($logoutToken);
@@ -64,13 +69,19 @@ final readonly class IdTokenVerifier
         return $claims;
     }
 
+    /**
+     * @return array<mixed>|AuthFailureReason
+     */
     private function decode(string $token): array|AuthFailureReason
     {
         try {
-            $keys = JWK::parseKeySet($this->discovery->jwks(), 'RS256');
-            $claims = json_decode(json_encode(JWT::decode($token, $keys), JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
-        } catch (ClientExceptionInterface | RuntimeException) {
+            $jwks = $this->discovery->jwks();
+        } catch (Throwable) {
             return AuthFailureReason::IdpUnreachable;
+        }
+        try {
+            $keys = JWK::parseKeySet($jwks, 'RS256');
+            $claims = json_decode(json_encode(JWT::decode($token, $keys), JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
         } catch (ExpiredException) {
             return AuthFailureReason::Expired;
         } catch (Throwable) {
