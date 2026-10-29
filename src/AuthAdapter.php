@@ -57,11 +57,14 @@ final class AuthAdapter implements AuthAdapterInterface
         return $url;
     }
 
+    /**
+     * @param array<string, string> $callbackParams
+     */
     public function completeLogin(array $callbackParams): LoginSucceeded|AuthFailed
     {
         $state = $callbackParams['state'] ?? '';
         $code = $callbackParams['code'] ?? '';
-        if (!is_string($state) || $state === '' || !is_string($code)) {
+        if ($state === '') {
             return new AuthFailed(AuthFailureReason::Nonce);
         }
         $transaction = $this->transactions->take($state);

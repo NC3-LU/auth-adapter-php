@@ -6,6 +6,9 @@ namespace Nc3\AuthAdapter;
 
 final readonly class Principal
 {
+    /**
+     * @param list<string> $roles
+     */
     public function __construct(
         public string $userId,
         public string $email,

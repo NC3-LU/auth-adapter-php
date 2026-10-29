@@ -21,6 +21,9 @@ final readonly class AdapterConfig
     ) {
     }
 
+    /**
+     * @param array<string, string> $env
+     */
     public static function fromEnv(array $env): self
     {
         $values = [];

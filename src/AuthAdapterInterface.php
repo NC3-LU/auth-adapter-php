@@ -8,6 +8,9 @@ interface AuthAdapterInterface
 {
     public function beginLogin(?string $returnTo = null): string;
 
+    /**
+     * @param array<string, string> $callbackParams
+     */
     public function completeLogin(array $callbackParams): LoginSucceeded|AuthFailed;
 
     public function beginLogout(?string $sessionId = null): string;
