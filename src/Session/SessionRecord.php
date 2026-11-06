@@ -14,8 +14,6 @@ final readonly class SessionRecord
         public string $sub,
         public ?string $sid,
         public string $idToken,
-        public string $accessToken,
-        public ?string $refreshToken,
         public int $expiresAt,
     ) {
     }
