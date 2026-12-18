@@ -16,7 +16,7 @@ use Throwable;
 final class AuthAdapter implements AuthAdapterInterface
 {
     private const LOGIN_TRANSACTION_TTL_SECONDS = 600;
-    private const SCOPE = 'openid profile email';
+    private const BASE_SCOPES = ['openid', 'profile', 'email'];
 
     private readonly IdTokenVerifier $verifier;
 
@@ -39,7 +39,7 @@ final class AuthAdapter implements AuthAdapterInterface
             'client_id' => $this->config->clientId,
             'redirect_uri' => $this->config->redirectUri,
             'response_type' => 'code',
-            'scope' => self::SCOPE,
+            'scope' => implode(' ', array_unique([...self::BASE_SCOPES, ...$this->config->extraScopes])),
             'state' => $state,
             'nonce' => $nonce,
             'code_challenge' => Pkce::challenge($codeVerifier),
@@ -89,12 +89,17 @@ final class AuthAdapter implements AuthAdapterInterface
         if ($claims instanceof AuthFailureReason) {
             return new AuthFailed($claims);
         }
+        $sid = $claims['sid'] ?? null;
+        $sub = $claims['sub'] ?? null;
+        if (is_string($sub)) {
+            // ID token claims win. UserInfo only fills in what the ID token leaves out.
+            $claims += $this->userInfoClaims($tokens['access_token'] ?? null, $sub);
+        }
         $principal = Claims::normalize($claims, $this->config);
         if ($principal instanceof AuthFailureReason) {
             return new AuthFailed($principal);
         }
 
-        $sid = $claims['sid'] ?? null;
         $session = $this->sessions->create(new NewSession(
             principal: $principal,
             sub: $principal->userId,
@@ -161,6 +166,23 @@ final class AuthAdapter implements AuthAdapterInterface
     public function hasRole(Principal $principal, string $role): bool
     {
         return in_array($role, $principal->roles, true);
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function userInfoClaims(mixed $accessToken, string $sub): array
+    {
+        if (!is_string($accessToken) || $accessToken === '') {
+            return [];
+        }
+        try {
+            $userInfo = $this->discovery->userInfo($accessToken);
+        } catch (Throwable) {
+            return [];
+        }
+
+        return ($userInfo['sub'] ?? null) === $sub ? $userInfo : [];
     }
 
     private static function sanitizeReturnTo(?string $returnTo): string

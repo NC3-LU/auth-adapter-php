@@ -23,6 +23,12 @@ final class FakeIdp implements ClientInterface
     /** @var array<mixed> */
     public array $nextIdTokenClaims = [];
 
+    /** @var array<mixed>|null */
+    public ?array $userInfo = null;
+
+    /** @var list<string> */
+    public array $userInfoAuthorization = [];
+
     public bool $unreachable = false;
 
     public function __construct(public readonly string $issuer)
@@ -60,8 +66,13 @@ final class FakeIdp implements ClientInterface
         if ($this->unreachable) {
             throw new FakeNetworkException('IdP unreachable');
         }
+        if ((string) $request->getUri() === $this->issuer . '/userinfo') {
+            $this->userInfoAuthorization[] = $request->getHeaderLine('Authorization');
+        }
         $body = match ((string) $request->getUri()) {
+            $this->issuer . '/userinfo' => $this->userInfo,
             $this->issuer . '/.well-known/openid-configuration' => [
+                'userinfo_endpoint' => $this->issuer . '/userinfo',
                 'issuer' => $this->issuer,
                 'authorization_endpoint' => $this->issuer . '/authorize',
                 'token_endpoint' => $this->issuer . '/token',
