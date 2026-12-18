@@ -1,3 +1,7 @@
 #!/bin/sh
 # Enable once per clone: git config core.hooksPath .githooks
-composer verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if command -v mise >/dev/null 2>&1; then
+  exec mise exec -- composer verify
+fi
+exec composer verify

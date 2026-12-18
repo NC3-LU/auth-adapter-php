@@ -81,8 +81,7 @@ final class AuthAdapter implements AuthAdapterInterface
             return new AuthFailed(AuthFailureReason::IdpUnreachable);
         }
         $idToken = $tokens['id_token'] ?? '';
-        $accessToken = $tokens['access_token'] ?? '';
-        if (!is_string($idToken) || $idToken === '' || !is_string($accessToken) || $accessToken === '') {
+        if (!is_string($idToken) || $idToken === '') {
             return new AuthFailed(AuthFailureReason::Signature);
         }
 
@@ -95,15 +94,12 @@ final class AuthAdapter implements AuthAdapterInterface
             return new AuthFailed($principal);
         }
 
-        $refreshToken = $tokens['refresh_token'] ?? null;
         $sid = $claims['sid'] ?? null;
         $session = $this->sessions->create(new NewSession(
             principal: $principal,
             sub: $principal->userId,
             sid: is_string($sid) ? $sid : null,
             idToken: $idToken,
-            accessToken: $accessToken,
-            refreshToken: is_string($refreshToken) ? $refreshToken : null,
         ), $this->config->sessionTtlSeconds);
 
         return new LoginSucceeded(
