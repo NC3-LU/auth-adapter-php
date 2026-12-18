@@ -6,6 +6,14 @@ depends only on the six contract methods, never on an identity provider SDK.
 
 Requires PHP 8.3.36 or later.
 
+The package is not on Packagist, so add this repository to your `composer.json` first:
+
+```json
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/NC3-LU/auth-adapter-php" }
+]
+```
+
 ```sh
 composer require nc3/auth-adapter
 ```
@@ -43,3 +51,20 @@ composer verify
 The third line activates the git hooks once per clone. `composer install` does the same
 automatically. The hooks run `composer verify` before each commit and check that the
 commit subject follows Conventional Commits.
+
+## Contributing
+
+Open a focused pull request with the output of `composer verify`, and add your name to
+[AUTHORS.md](AUTHORS.md).
+
+## Support, security, and license
+
+For project enquiries, contact **info@lhc.lu**.
+
+Report security issues privately through
+[GitHub Security Advisories](https://github.com/NC3-LU/auth-adapter-php/security/advisories)
+or **abuse@lhc.lu**. Do not include credentials or tokens in public issue reports.
+
+This library is developed by the **National Cybersecurity Competence Center (NC3)**, part of
+the **Luxembourg House of Cybersecurity**, and is licensed under the **MIT License**. See
+[LICENSE](LICENSE) for the full license text.
