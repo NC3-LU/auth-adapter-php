@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": "^8.5",
+        "php": ">=8.3.36",
         "firebase/php-jwt": "^7.2",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
@@ -19,7 +19,7 @@
     "require-dev": {
         "nyholm/psr7": "^1.8",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^13.0"
+        "phpunit/phpunit": "^12.0"
     },
     "autoload": {
         "psr-4": {

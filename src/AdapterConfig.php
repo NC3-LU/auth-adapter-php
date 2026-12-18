@@ -8,6 +8,9 @@ use InvalidArgumentException;
 
 final readonly class AdapterConfig
 {
+    /**
+     * @param list<string> $extraScopes Scopes requested on top of "openid profile email"
+     */
     public function __construct(
         public string $issuer,
         public string $clientId,
@@ -18,13 +21,15 @@ final readonly class AdapterConfig
         public string $tenantClaim = 'https://nc3.lu/tenant',
         public string $rolesClaim = 'https://nc3.lu/roles',
         public ?string $postLogoutRedirectUri = null,
+        public array $extraScopes = [],
     ) {
     }
 
     /**
      * @param array<string, string> $env
+     * @param list<string> $extraScopes
      */
-    public static function fromEnv(array $env): self
+    public static function fromEnv(array $env, array $extraScopes = []): self
     {
         $values = [];
         $missing = [];
@@ -56,6 +61,7 @@ final readonly class AdapterConfig
             redirectUri: $values['OIDC_REDIRECT_URI'],
             sessionTtlSeconds: $ttl === '' ? 1200 : (int) $ttl,
             postLogoutRedirectUri: $postLogoutRedirectUri === '' ? null : $postLogoutRedirectUri,
+            extraScopes: $extraScopes,
         );
     }
 }

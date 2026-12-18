@@ -62,6 +62,17 @@ final class Discovery
         return $this->sendJson($this->requestFactory->createRequest('GET', $this->field('jwks_uri')), 'JWKS');
     }
 
+    /**
+     * @return array<mixed>
+     */
+    public function userInfo(#[\SensitiveParameter] string $accessToken): array
+    {
+        $request = $this->requestFactory->createRequest('GET', $this->field('userinfo_endpoint'))
+            ->withHeader('Authorization', 'Bearer ' . $accessToken);
+
+        return $this->sendJson($request, 'UserInfo');
+    }
+
     private function field(string $name): string
     {
         $this->document ??= $this->fetch();
