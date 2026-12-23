@@ -11,6 +11,7 @@ use Nc3\AuthAdapter\Session\LoginTransaction;
 use Nc3\AuthAdapter\Session\NewSession;
 use Nc3\AuthAdapter\Session\SessionStoreInterface;
 use Nc3\AuthAdapter\Session\TransactionStoreInterface;
+use RuntimeException;
 use Throwable;
 
 final class AuthAdapter implements AuthAdapterInterface
@@ -138,7 +139,7 @@ final class AuthAdapter implements AuthAdapterInterface
         $claims = $this->verifier->verifyLogoutToken($logoutToken);
         $sub = $claims['sub'] ?? null;
         if (!is_string($sub) || $sub === '') {
-            return;
+            throw new RuntimeException('Logout token must carry sub');
         }
         $sid = $claims['sid'] ?? null;
         $this->sessions->deleteBySubject($sub, is_string($sid) && $sid !== '' ? $sid : null);
