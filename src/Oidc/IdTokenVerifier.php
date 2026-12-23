@@ -61,9 +61,8 @@ final readonly class IdTokenVerifier
             throw new RuntimeException('Logout token does not declare a back-channel logout event');
         }
         $sub = $claims['sub'] ?? '';
-        $sid = $claims['sid'] ?? '';
-        if ((!is_string($sub) || $sub === '') && (!is_string($sid) || $sid === '')) {
-            throw new RuntimeException('Logout token must carry sub or sid');
+        if (!is_string($sub) || $sub === '') {
+            throw new RuntimeException('Logout token must carry sub');
         }
 
         return $claims;

@@ -102,6 +102,19 @@ final class LogoutTest extends TestCase
         }
     }
 
+    public function testBackChannelLogoutRejectsATokenThatNamesOnlyASid(): void
+    {
+        $login = $this->login('idp-session-1');
+
+        try {
+            $this->adapter->backChannelLogout($this->logoutToken(['sid' => 'idp-session-1']));
+            self::fail('A logout token without sub must be rejected.');
+        } catch (RuntimeException $e) {
+            self::assertSame('Logout token must carry sub', $e->getMessage());
+        }
+        self::assertNotNull($this->adapter->getPrincipal($login->sessionId));
+    }
+
     public function testBackChannelLogoutRejectsATokenForAnotherAudience(): void
     {
         $this->expectException(RuntimeException::class);
